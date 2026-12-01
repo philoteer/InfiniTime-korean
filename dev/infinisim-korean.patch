@@ -1,0 +1,14 @@
+diff --git a/main.cpp b/main.cpp
+--- a/main.cpp
++++ b/main.cpp
+@@ -608,8 +608,8 @@
+ 
+   // prepared notficitions, one per message category
+   const std::vector<std::string> notification_messages {
+-    "0category:\nUnknown",
+-    "Lorem ipsum\ndolor sit amet,\nconsectetur adipiscing elit,\n",
++    "한국어 알림",
++    "안녕하세요! PineTime\n한글 ABC 123 값 괜찮 왜 힣",
+     "1SimpleAlert",
+     "sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+     "2Email:",

@@ -1,0 +1,17 @@
+diff --git a/sim/displayapp/LittleVgl.cpp b/sim/displayapp/LittleVgl.cpp
+--- a/sim/displayapp/LittleVgl.cpp
++++ b/sim/displayapp/LittleVgl.cpp
+@@ -215,10 +215,11 @@ void MoveScreen(lv_disp_drv_t* disp_drv, int16_t height) {
+   }
+   int16_t buffer_height = sdl_height - abs(height);
+   if (height >= 0) {
+-    DrawBuffer(disp_drv, 0, height, sdl_width, sdl_height, (uint8_t*) color_p.data(), sdl_width * buffer_height * 2);
++    DrawBuffer(disp_drv, 0, height, sdl_width, buffer_height, (uint8_t*) color_p.data(), sdl_width * buffer_height * 2);
+   } else {
+-    DrawBuffer(disp_drv, 0, 0, sdl_width, sdl_height, (uint8_t*) (&color_p.at(sdl_width * abs(height))), sdl_width * buffer_height * 2);
++    DrawBuffer(disp_drv, 0, 0, sdl_width, buffer_height, (uint8_t*) (&color_p.at(sdl_width * abs(height))), sdl_width * buffer_height * 2);
+   }
++  SDL_FreeSurface(surface);
+ }
+ 
+ void LittleVgl::FlushDisplay(const lv_area_t* area, lv_color_t* color_p) {

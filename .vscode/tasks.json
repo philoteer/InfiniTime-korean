@@ -2,6 +2,27 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
+			"label": "build simulator",
+			"type": "shell",
+			"command": "bash dev/run.sh sim && mkdir -p build-sim/runtime",
+			"options": { "cwd": "${workspaceFolder}" },
+			"problemMatcher": ["$gcc"]
+		},
+		{
+			"label": "build simulator with sanitizers",
+			"type": "shell",
+			"command": "bash dev/run.sh asan",
+			"options": { "cwd": "${workspaceFolder}" },
+			"problemMatcher": ["$gcc"]
+		},
+		{
+			"label": "build OTA application only (no flash)",
+			"type": "shell",
+			"command": "bash dev/run.sh firmware",
+			"options": { "cwd": "${workspaceFolder}" },
+			"problemMatcher": ["$gcc"]
+		},
+		{
 			"label": "update submodules",
 			"type": "shell",
 			"command": "git submodule update --init",

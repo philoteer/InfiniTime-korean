@@ -1,6 +1,11 @@
 .idea/
-# Python virtual environment for DFU images
+# Local development dependencies and Python caches
 .venv/
+__pycache__/
+*.py[cod]
+.dev/
+/build-*/
+CMakeUserPresets.json
 
 # CMake
 cmake-build-*
@@ -8,13 +13,26 @@ cmake-*/
 CMakeFiles
 **/CMakeCache.txt
 cmake_install.cmake
+compile_commands.json
+build.ninja
+rules.ninja
+.ninja_deps
+.ninja_log
+install_manifest.txt
+CTestTestfile.cmake
 Makefile
 build
 tools
 
 # Resulting binary files
+*.o
+*.obj
 *.a
 *.so
+*.so.*
+*.elf
+*.d
+*.su
 *.s
 *.hex
 *.bin
@@ -22,6 +40,18 @@ tools
 *.map
 *.out
 pinetime*.cbp
+
+# Generated simulator state, captures, and font-test output
+spiNorFlash.raw
+InfiniSim_[0-9]*.png
+InfiniSim_[0-9]*.bmp
+InfiniSim_[0-9]*.gif
+hangul-lvgl.ppm
+hangul_components.inc
+
+# Generated firmware/resource packages
+pinetime-*-dfu-*.zip
+infinitime-resources-*.zip
 
 # InfiniTime's files
 core

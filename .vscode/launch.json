@@ -2,6 +2,18 @@
     "version": "0.1.0",
     "configurations": [
         {
+            "name": "InfiniSim - host GDB (no watch)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build-sim/infinisim",
+            "cwd": "${workspaceFolder}/build-sim/runtime",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "stopAtEntry": false,
+            "preLaunchTask": "build simulator",
+            "externalConsole": false
+        },
+        {
             "name": "Debug - Openocd docker Remote",
             "type": "cortex-debug",
             "cwd": "${workspaceRoot}",

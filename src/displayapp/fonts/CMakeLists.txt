@@ -15,6 +15,17 @@ endif()
 
 # create static library building fonts
 add_library(infinitime_fonts STATIC)
+add_custom_command(
+   OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/hangul_components.inc
+   COMMAND "${Python3_EXECUTABLE}" ${CMAKE_CURRENT_SOURCE_DIR}/generate_hangul.py
+      ${CMAKE_CURRENT_SOURCE_DIR}/unifont/hangul-subset.txt
+      ${CMAKE_CURRENT_BINARY_DIR}/hangul_components.inc
+   DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/generate_hangul.py
+      ${CMAKE_CURRENT_SOURCE_DIR}/unifont/hangul-subset.txt
+)
+target_sources(infinitime_fonts PRIVATE Hangul.cpp NotificationFont.cpp
+   ${CMAKE_CURRENT_BINARY_DIR}/hangul_components.inc)
+target_include_directories(infinitime_fonts PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
 # add include directory to lvgl headers needed to compile the font files on its own
 target_include_directories(infinitime_fonts PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../libs")
 foreach(FONT ${FONTS})
